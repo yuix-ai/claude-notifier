@@ -225,7 +225,7 @@ const DURATION=26;
 const tl=gsap.timeline({paused:true});
 const inUp=(ch,el,at,{dur=.8,st=.022}={})=>{tl.fromTo(ch,{opacity:0,yPercent:60,scaleY:1.4},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blurTween(tl,el,at,28,0,dur,VERT);};
 const inLeft=(ch,el,at,{dur=.75,st=.02}={})=>{tl.fromTo(ch,{opacity:0,xPercent:-45},{opacity:1,xPercent:0,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blurTween(tl,el,at,48,0,dur,{ease:'power4.out'});};
-const inWords=(ch,el,at,{dur=.6,st=.12}={})=>{const w=el.querySelectorAll('.wd');tl.set(ch,{opacity:1},at);
+const inWords=(ch,el,at,{dur=.6,st=.12}={})=>{const w=el.querySelectorAll('.wd');tl.set(w,{opacity:0},at);tl.set(ch,{opacity:1},at);
   tl.fromTo(w,{opacity:0,yPercent:40,rotateX:-55},{opacity:1,yPercent:0,rotateX:0,duration:dur,ease:'back.out(1.6)',stagger:st,immediateRender:false},at);};
 const inMask=(ch,el,at,{dur=.9}={})=>{tl.set(ch,{opacity:1},at);
   tl.fromTo(el,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:dur,ease:'power3.inOut',immediateRender:false},at);tl.set(el,{clipPath:'none'},at+dur);};
