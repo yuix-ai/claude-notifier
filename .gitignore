@@ -1,0 +1,17 @@
+# runtime
+notifier.log
+
+# your own sound effects and icons stay local (licensed SFX must not be redistributed)
+sounds/**/*.wav
+sounds/**/*.mp3
+sounds/**/*.m4a
+sounds/**/*.wma
+sounds/**/*.aac
+sounds/**/*.ogg
+sounds/**/*.flac
+sounds/**/*.zip
+icons/*
+!icons/LETAK-IKON-SINI.txt
+
+# local test captures
+preview-*.png

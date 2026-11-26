@@ -1,0 +1,2 @@
+Letak gambar ikon (png/jpg, segi empat sama) di sini, contoh logo Yui.
+Lepas tu dalam fail tema, isi "iconImage": "namafail.png" bawah input atau done.

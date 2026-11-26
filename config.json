@@ -1,0 +1,43 @@
+{
+  "enabled": true,
+  "debug": false,
+  "theme": "glass-neon",
+  "volume": 0.8,
+  "cardClick": "none",
+  "focusProcessNames": ["claude"],
+  "dedupeSeconds": 8,
+  "maxPopupMinutes": 0,
+
+  "input": {
+    "enabled": true,
+    "title": "Claude perlukan input kau",
+    "defaultBody": "Ada benda yang kena kau jawab atau approve.",
+    "sound": "auto",
+    "fallbackSound": "C:/Windows/Media/Windows Notify Messaging.wav",
+    "autoHideSeconds": 0,
+    "repeatSeconds": 45,
+    "maxRepeats": 5,
+    "pulse": true,
+    "ignoreIdlePrompt": true,
+    "buttons": [
+      { "label": "View task", "action": "open-session" },
+      { "label": "Done", "action": "dismiss" }
+    ]
+  },
+
+  "done": {
+    "enabled": true,
+    "title": "Task dah siap",
+    "defaultBody": "Claude dah habis buat kerja.",
+    "sound": "auto",
+    "fallbackSound": "C:/Windows/Media/Windows Notify System Generic.wav",
+    "autoHideSeconds": 0,
+    "minTaskSeconds": 20,
+    "skipWhenClaudeFocused": false,
+    "buttons": [
+      { "label": "View task", "action": "open-session" },
+      { "label": "Done", "action": "dismiss" }
+    ],
+    "pulse": false
+  }
+}
