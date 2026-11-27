@@ -18,11 +18,12 @@
   Transisi                    : tiada cut; kamera meluncur, tetingkap naik ke depan, kad jatuh/naik
   Momen istimewa              : kad terakhir berubah bentuk jadi pil wordmark
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <style>
+@font-face{font-family:"Druk Wide";src:url("assets/fonts/DrukWideBold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Futura Sub";src:url("assets/fonts/FuturaBoldItalic.woff2") format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"Futura Txt";src:url("assets/fonts/FuturaBook.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Futura Txt";src:url("assets/fonts/FuturaBold.woff2") format("woff2");font-weight:600 700}
 :root{
   --pink:#FF3D7F; --cyan:#00E5FF; --navy:#0B0F1A;
   --base:#EEF1F6; --ink:#0F1420; --muted:#5B6478;
@@ -31,7 +32,7 @@
 html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
 #stage{position:fixed;left:50%;top:50%;overflow:hidden;background:var(--base);
-  transform:translate(-50%,-50%);font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink)}
+  transform:translate(-50%,-50%);font-family:"Futura Txt",sans-serif;color:var(--ink)}
 
 /* ---- latar: dasar + blob + grain ---- */
 .blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;will-change:transform}
@@ -48,7 +49,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 90px rgba(25,35,70,.16),0 2px 0 rgba(255,255,255,.8) inset}
 .bar{height:46px;display:flex;align-items:center;gap:9px;padding:0 20px;border-bottom:1px solid rgba(15,20,32,.06)}
 .bar i{width:12px;height:12px;border-radius:50%;background:#D5DAE3;display:block}
-.bar b{margin-left:14px;font:500 15px "Segoe UI",sans-serif;color:#8A93A6}
+.bar b{margin-left:14px;font:500 15px "Futura Txt",sans-serif;color:#8A93A6}
 #preview{position:absolute;left:28px;top:70px;width:640px;height:360px;border-radius:14px;overflow:hidden;
   background:linear-gradient(135deg,#1E2A44,#3A4E7A 55%,#7FA3C9)}
 #preview .sun{position:absolute;width:140px;height:140px;border-radius:50%;right:110px;top:70px;
@@ -68,36 +69,36 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #claude .bar b{color:#9AA3B5}
 .ln{position:absolute;left:26px;height:12px;border-radius:6px;background:#3A4050;transform-origin:0 50%}
 #working{position:absolute;left:26px;bottom:26px;display:flex;align-items:center;gap:12px;
-  font:500 17px "Segoe UI",sans-serif;color:#C9D1E0}
+  font:500 17px "Futura Txt",sans-serif;color:#C9D1E0}
 #dot{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
 #perm{position:absolute;left:20px;right:20px;top:232px;height:120px;border-radius:14px;
   background:rgba(255,61,127,.10);border:1px solid rgba(255,61,127,.55);opacity:0}
-#perm p{position:absolute;left:18px;top:16px;font:600 17px "Segoe UI",sans-serif;color:#F1F3F8}
-#perm small{position:absolute;left:18px;top:42px;font:400 15px Consolas,monospace;color:#AEB6C7}
+#perm p{position:absolute;left:18px;top:16px;font:600 17px "Futura Txt",sans-serif;color:#F1F3F8}
+#perm small{position:absolute;left:18px;top:42px;font:400 15px "Futura Txt",sans-serif;color:#AEB6C7}
 .pb{position:absolute;top:74px;height:32px;width:100px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font:600 14px "Segoe UI",sans-serif}
+  font:600 14px "Futura Txt",sans-serif}
 #allow{left:18px;background:var(--pink);color:#fff}
 #deny{left:128px;background:rgba(255,255,255,.08);color:#DDE2EC;border:1px solid rgba(255,255,255,.16)}
 #okrow{position:absolute;left:26px;top:372px;display:flex;align-items:center;gap:10px;opacity:0;
-  font:600 16px "Segoe UI",sans-serif;color:#8CF5C8}
+  font:600 16px "Futura Txt",sans-serif;color:#8CF5C8}
 
 /* ---- popup kad (font UI produk) ---- */
 .card{position:absolute;left:0;top:0;width:380px;height:134px;border-radius:18px;transform-origin:0 0;
   background:rgba(14,19,32,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 24px 50px rgba(10,14,30,.28);font-family:"Segoe UI",sans-serif;opacity:0;will-change:transform}
+  box-shadow:0 24px 50px rgba(10,14,30,.28);font-family:"Futura Txt",sans-serif;opacity:0;will-change:transform}
 .card.in{border:1px solid rgba(255,61,127,.45)} .card.dn{border:1px solid rgba(0,229,255,.45)}
 .card .ic{position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font:600 18px "Segoe UI",sans-serif}
+  font:600 18px "Futura Txt",sans-serif}
 .card.in .ic{background:var(--pink);color:#fff} .card.dn .ic{background:var(--cyan);color:var(--navy)}
-.card .lb{position:absolute;left:70px;top:16px;font:600 10.5px "Segoe UI",sans-serif;letter-spacing:.02em}
+.card .lb{position:absolute;left:70px;top:16px;font:600 10.5px "Futura Txt",sans-serif;letter-spacing:.02em}
 .card.in .lb{color:var(--pink)} .card.dn .lb{color:var(--cyan)}
 .card .lb em{font-style:normal;color:#8FA0C0;font-weight:500}
-.card .tm{position:absolute;right:46px;top:16px;font:400 11px "Segoe UI",sans-serif;color:#8FA0C0}
+.card .tm{position:absolute;right:46px;top:16px;font:400 11px "Futura Txt",sans-serif;color:#8FA0C0}
 .card .x{position:absolute;right:17px;top:17px;width:12px;height:12px}
-.card .tt{position:absolute;left:70px;top:33px;font:600 15px "Segoe UI",sans-serif;color:#fff}
-.card .bd{position:absolute;left:70px;top:56px;width:290px;font:400 12.5px "Segoe UI",sans-serif;color:#D0DAF0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tt{position:absolute;left:70px;top:33px;font:600 15px "Futura Txt",sans-serif;color:#fff}
+.card .bd{position:absolute;left:70px;top:56px;width:290px;font:400 12.5px "Futura Txt",sans-serif;color:#D0DAF0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .bt{position:absolute;top:88px;width:108px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  font:600 12px "Segoe UI",sans-serif}
+  font:600 12px "Futura Txt",sans-serif}
 .card .v{left:70px} .card .d{left:186px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.19);color:#fff}
 .card.in .v{background:var(--pink);color:#fff} .card.dn .v{background:var(--cyan);color:var(--navy)}
 
@@ -108,16 +109,16 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #mark .dots{display:flex;gap:10px}
 #mark .dots i{display:block;width:22px;height:22px;border-radius:50%}
 #mark .dots i:first-child{background:var(--pink)} #mark .dots i:last-child{background:var(--cyan)}
-#mark h2{font:500 64px "Space Grotesk",sans-serif;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+#mark h2{font:700 44px "Druk Wide",sans-serif;color:#fff;letter-spacing:0;white-space:nowrap}
 #mborder{position:absolute;inset:-2px;border-radius:999px;padding:2px;pointer-events:none;
   background:linear-gradient(90deg,var(--pink),var(--cyan));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
 /* ---- kapsyen (ruang skrin, bukan dunia) ---- */
-.cap{position:absolute;font-weight:500;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;opacity:0}
+.cap{position:absolute;font-family:"Futura Sub",sans-serif;font-style:italic;font-weight:700;letter-spacing:0;color:var(--ink);white-space:nowrap;opacity:0}
 .wd{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;will-change:transform,opacity,filter;opacity:0}
-#sub{position:absolute;font:500 30px "Space Grotesk",sans-serif;color:var(--muted);opacity:0;white-space:nowrap}
+#sub{position:absolute;font:700 italic 30px "Futura Sub",sans-serif;color:var(--muted);opacity:0;white-space:nowrap}
 
 #cursor{position:absolute;left:0;top:0;opacity:0;transform-origin:0 0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
 #ring{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
@@ -218,7 +219,7 @@ const VERT={ax:.1,ay:1};
 function splitChars(el){const words=(el.textContent||'').split(' ');el.textContent='';const out=[];
   words.forEach((w,i)=>{const wr=document.createElement('span');wr.className='wd';
     for(const c of w){const s=document.createElement('span');s.className='ch';s.textContent=c;wr.appendChild(s);out.push(s);}
-    el.appendChild(wr);if(i<words.length-1){const sp=document.createElement('span');sp.className='ch';sp.innerHTML='&nbsp;';el.appendChild(sp);out.push(sp);}});
+    el.appendChild(wr);if(i<words.length-1){const sp=document.createElement('span');sp.className='ch';sp.textContent=' ';sp.style.whiteSpace='pre-wrap';el.appendChild(sp);out.push(sp);}});
   return out;}
 
 const DURATION=26;
@@ -237,11 +238,11 @@ const outDown=(ch,el,at,{dur=.4,st=.01}={})=>{tl.to(ch,{opacity:0,yPercent:70,du
 const L = V ? {
   cams:{ claude:{x:1600,y:525,z:1.9}, claudeWide:{x:1600,y:525,z:1.75}, editor:{x:800,y:530,z:.95},
          editorPush:{x:800,y:470,z:1.02}, raised:{x:960,y:560,z:1.62}, pull:{x:960,y:540,z:.62} },
-  cardS:2.3, cardTop:120, capSize:78, capX:null, capY:1500, cursorS:1.6, markW:900, markH:170, markY:860, subY:1010, subSize:40
+  cardS:2.3, cardTop:120, capSize:78, capX:null, capY:1500, cursorS:1.6, markW:940, markH:170, markY:860, subY:1010, subSize:40
 } : {
   cams:{ claude:{x:1590,y:525,z:1.55}, claudeWide:{x:1590,y:525,z:1.42}, editor:{x:900,y:560,z:1.08},
          editorPush:{x:880,y:520,z:1.16}, raised:{x:960,y:560,z:1.12}, pull:{x:960,y:540,z:.78} },
-  cardS:1.62, cardTop:54, capSize:72, capX:130, capY:900, cursorS:1.2, markW:760, markH:150, markY:470, subY:600, subSize:32
+  cardS:1.62, cardTop:54, capSize:72, capX:130, capY:900, cursorS:1.2, markW:840, markH:150, markY:470, subY:600, subSize:32
 };
 
 /* kapsyen: kiri-bawah (16:9) atau tengah (9:16) */

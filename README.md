@@ -13,7 +13,7 @@ Popup gaya notification phone kat skrin PC Windows, keluar bila [Claude Code](ht
 
 Dua-dua ada butang **View task** (buka terus sesi Claude tu) dan **Done** (tutup tanpa pergi). Banyak popup serentak akan bersusun.
 
-PDF penuh (objective, cara jalan, tema, appendix): [docs/Claude-Notifier.pdf](docs/Claude-Notifier.pdf)
+PDF penuh (objective, cara jalan, tema, appendix): [Bahasa Melayu](docs/Claude-Notifier-BM.pdf) · [English](docs/Claude-Notifier-EN.pdf)
 
 ## Perlu ada
 
@@ -103,4 +103,4 @@ Hook Claude Code bagi id sesi CLI. App desktop Claude simpan padanan id tu denga
 ## Kredit
 
 Dibina oleh Yui Senpai bersama Claude Code. Bukan projek rasmi Anthropic. Lesen MIT.
-Video promo (`promo/index.html`) dibina dengan skill [Bang Motion](https://github.com/bangtutorial/bang-motion) (MIT).
+Video promo (`promo/index.html`) dibina dengan skill [Bang Motion](https://github.com/bangtutorial/bang-motion) (MIT). Font brand (Druk Wide, Futura) berlesen dan tak disertakan; letak sendiri dalam `promo/assets/fonts/` untuk render.
