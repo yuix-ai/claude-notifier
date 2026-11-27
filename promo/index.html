@@ -222,7 +222,7 @@ function splitChars(el){const words=(el.textContent||'').split(' ');el.textConte
     el.appendChild(wr);if(i<words.length-1){const sp=document.createElement('span');sp.className='ch';sp.textContent=' ';sp.style.whiteSpace='pre-wrap';el.appendChild(sp);out.push(sp);}});
   return out;}
 
-const DURATION=26;
+const DURATION=27.5;
 const tl=gsap.timeline({paused:true});
 const inUp=(ch,el,at,{dur=.8,st=.022}={})=>{tl.fromTo(ch,{opacity:0,yPercent:60,scaleY:1.4},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blurTween(tl,el,at,28,0,dur,VERT);};
 const inLeft=(ch,el,at,{dur=.75,st=.02}={})=>{tl.fromTo(ch,{opacity:0,xPercent:-45},{opacity:1,xPercent:0,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blurTween(tl,el,at,48,0,dur,{ease:'power4.out'});};
@@ -336,7 +336,7 @@ const cm=splitChars($('.txt',mt)); inUp(cm,mt,21.9,{dur:.9});
 const sub=$('#sub'); sub.style.fontSize=L.subSize+'px';
 gsap.set(sub,{top:L.subY,left:0,width:W,textAlign:'center'});
 tl.fromTo(sub,{opacity:0,y:24},{opacity:1,y:0,duration:.7,ease:'power3.out',immediateRender:false},23.0);
-tl.to([mk,sub],{opacity:0,duration:.5},25.4);
+tl.to([mk,sub],{opacity:0,duration:.5},26.9);
 tl.to({},{duration:.01},DURATION);
 
 /* ---------- render: semua dari tl.time() ---------- */
