@@ -1,5 +1,5 @@
 {
-  "name": "Glassmorphism (blur sebenar di belakang kad, Windows 11)",
+  "name": "Glassmorphism (real background blur, Windows 11)",
   "position": "bottom-right",
   "width": 380,
   "slotHeight": 166,
@@ -25,6 +25,6 @@
   "textColor": "#E6FFFFFF",
   "subtleColor": "#B3FFFFFF",
   "barTrackColor": "#33FFFFFF",
-  "input": { "label": "PERLU INPUT", "accent": "#FFD36B", "icon": "!", "iconBackground": "#55FFFFFF", "iconColor": "#FFFFFF", "buttonTextColor": "#14141A", "iconImage": "" },
-  "done":  { "label": "SIAP", "accent": "#8CF5C8", "icon": "✓", "iconBackground": "#55FFFFFF", "iconColor": "#FFFFFF", "buttonTextColor": "#14141A", "iconImage": "" }
+  "input": { "accent": "#FFD36B", "icon": "!", "iconBackground": "#55FFFFFF", "iconColor": "#FFFFFF", "buttonTextColor": "#14141A", "iconImage": "" },
+  "done":  { "accent": "#8CF5C8", "icon": "✓", "iconBackground": "#55FFFFFF", "iconColor": "#FFFFFF", "buttonTextColor": "#14141A", "iconImage": "" }
 }

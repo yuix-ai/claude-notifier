@@ -1,6 +1,7 @@
 {
   "enabled": true,
   "debug": false,
+  "language": "en",
   "theme": "glass-neon",
   "volume": 0.8,
   "cardClick": "none",
@@ -10,8 +11,6 @@
 
   "input": {
     "enabled": true,
-    "title": "Claude perlukan input kau",
-    "defaultBody": "Ada benda yang kena kau jawab atau approve.",
     "sound": "auto",
     "fallbackSound": "C:/Windows/Media/Windows Notify Messaging.wav",
     "autoHideSeconds": 0,
@@ -20,24 +19,22 @@
     "pulse": true,
     "ignoreIdlePrompt": true,
     "buttons": [
-      { "label": "View task", "action": "open-session" },
-      { "label": "Done", "action": "dismiss" }
+      { "text": "view", "action": "open-session" },
+      { "text": "dismiss", "action": "dismiss" }
     ]
   },
 
   "done": {
     "enabled": true,
-    "title": "Task dah siap",
-    "defaultBody": "Claude dah habis buat kerja.",
     "sound": "auto",
     "fallbackSound": "C:/Windows/Media/Windows Notify System Generic.wav",
     "autoHideSeconds": 0,
     "minTaskSeconds": 20,
     "skipWhenClaudeFocused": false,
+    "pulse": false,
     "buttons": [
-      { "label": "View task", "action": "open-session" },
-      { "label": "Done", "action": "dismiss" }
-    ],
-    "pulse": false
+      { "text": "view", "action": "open-session" },
+      { "text": "dismiss", "action": "dismiss" }
+    ]
   }
 }

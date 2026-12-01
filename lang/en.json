@@ -1,0 +1,17 @@
+{
+  "input": {
+    "label": "NEEDS INPUT",
+    "title": "Claude needs your input",
+    "defaultBody": "Something is waiting for your answer or approval."
+  },
+  "done": {
+    "label": "DONE",
+    "title": "Task finished",
+    "defaultBody": "Claude has finished the task."
+  },
+  "buttons": {
+    "view": "View task",
+    "dismiss": "Done"
+  },
+  "close": "Close"
+}

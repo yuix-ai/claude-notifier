@@ -1,35 +1,36 @@
 # Claude Notifier
 
-Popup gaya notification phone kat skrin PC Windows, keluar bila [Claude Code](https://claude.com/claude-code) perlukan kau atau bila task dah siap. Fun project oleh Yui Senpai.
+Phone-style desktop popups for [Claude Code](https://claude.com/claude-code) on Windows. One card when Claude needs your input, one when a task is done. Hit **View task** to jump straight to that session, or **Done** to dismiss it.
 
-> **English:** Phone-style desktop popups for Claude Code on Windows. One card when Claude needs your input (permission or a question), one when a task finishes. **View task** jumps straight to that session in the Claude desktop app, **Done** dismisses it. Five themes, your own sound effects, pure PowerShell + WPF, no install.
+This is my second fun project. I give Claude a task, go edit a video or do something else, and I kept losing track of whether it had finished or was stuck waiting for me to approve something. So I built the notification I wanted: it drops in from the top of the screen like a DM on my phone, I tap it, and I land where I need to be.
 
-![glass-neon](docs/themes/glass-neon.png)
+[![Claude Notifier promo](docs/media/preview.gif)](docs/media/promo-16x9.mp4)
 
-| Popup | Bila keluar | Perangai |
+Promo video (Malay voiceover): [16:9](docs/media/promo-16x9.mp4) · [9:16](docs/media/promo-9x16.mp4)
+Full write-up (objective, how it works, themes, appendix): [docs/Claude-Notifier.pdf](docs/Claude-Notifier.pdf)
+
+| Popup | When it shows | Behaviour |
 |---|---|---|
-| **Perlu input** | Claude minta permission, atau tanya soalan (AskUserQuestion) | Kekal sampai kau tekan. Bunyi semula setiap 45 saat (maks 5 kali). |
-| **Siap** | Claude habis buat task yang ambil masa lebih 20 saat | Kekal sampai kau tekan. Reply pendek tak keluar popup. |
+| **Needs input** | Claude asks for permission or asks a question (AskUserQuestion) | Stays until you click it. Chimes again every 45 seconds (max 5 times). |
+| **Done** | Claude finishes a task that took longer than 20 seconds | Stays until you click it. Quick replies are skipped. |
 
-Dua-dua ada butang **View task** (buka terus sesi Claude tu) dan **Done** (tutup tanpa pergi). Banyak popup serentak akan bersusun.
+Both cards have **View task** (opens that exact Claude session) and **Done** (closes without going there). Several popups at once stack neatly.
 
-PDF penuh (objective, cara jalan, tema, appendix): [Bahasa Melayu](docs/Claude-Notifier-BM.pdf) · [English](docs/Claude-Notifier-EN.pdf)
+## Requirements
 
-## Perlu ada
+- Windows 10 or 11 (the glass blur needs Windows 11)
+- Windows PowerShell 5.1 (ships with Windows)
+- Claude Code, desktop app or CLI
 
-- Windows 10 atau 11 (blur kaca perlukan Windows 11)
-- Windows PowerShell 5.1 (memang dah ada dalam Windows)
-- Claude Code, app desktop atau CLI
+## Install
 
-## Pasang
-
-1. Clone repo ni ke mana-mana folder:
+1. Clone this repo anywhere:
 
    ```powershell
    git clone https://github.com/yuix-ai/claude-notifier.git
    ```
 
-2. Tambah hooks dalam `%USERPROFILE%\.claude\settings.json` (tukar `C:/path/claude-notifier` ke folder kau, guna `/`):
+2. Add the hooks to `%USERPROFILE%\.claude\settings.json` (replace `C:/path/claude-notifier` with your folder, use `/`):
 
    ```json
    "hooks": {
@@ -48,18 +49,28 @@ PDF penuh (objective, cara jalan, tema, appendix): [Bahasa Melayu](docs/Claude-N
    }
    ```
 
-3. Letak sound effect kau: satu fail wav/mp3/m4a dalam `sounds\input\` dan satu dalam `sounds\done\`. Folder kosong guna sound Windows.
-4. Test:
+3. Add your own sound effects: one wav/mp3/m4a in `sounds\input\` and one in `sounds\done\`. Empty folders fall back to Windows sounds.
+4. Test it:
 
    ```powershell
    .\test.ps1
    ```
 
-5. Buka sesi Claude baru supaya hooks dimuat.
+5. Open a new Claude session so the hooks load.
 
-## Tema
+## Language
 
-Tukar dalam `config.json`: `"theme": "glass-neon"`. Semua tema guna saiz kad yang sama.
+Popup text comes in English (`en`, default) or Bahasa Melayu (`ms`). Set it in `config.json`:
+
+```json
+"language": "ms"
+```
+
+To keep your own settings out of git, create `config.local.json` next to `config.json`. Any top-level key in it overrides the default, for example `{ "language": "ms", "theme": "yui-gold" }`. To add another language, copy `lang\en.json` to `lang\<code>.json` and translate it.
+
+## Themes
+
+Switch in `config.json`: `"theme": "glass-neon"`. Every theme uses the same card size.
 
 | glass-neon | glassmorphism | midnight-neon |
 |---|---|---|
@@ -67,40 +78,41 @@ Tukar dalam `config.json`: `"theme": "glass-neon"`. Semua tema guna saiz kad yan
 | **yui-gold** | **clean-light** | |
 | ![](docs/themes/yui-gold.png) | ![](docs/themes/clean-light.png) | |
 
-Buat tema sendiri: salin mana-mana fail dalam `themes\`, ubah, simpan dengan nama baru.
+Make your own: copy any file in `themes\`, change it, save it under a new name.
 
 ## config.json
 
-| Kunci | Maksud |
+| Key | Meaning |
 |---|---|
-| `theme` | nama fail tema tanpa `.json` |
-| `volume` | 0.0 hingga 1.0 |
-| `input.sound` / `done.sound` | `auto` (fail pertama dalam folder), nama fail, atau `none` |
-| `input.buttons` / `done.buttons` | senarai `{ "label", "action" }`. Action: `open-session`, `focus-claude`, `open-folder`, `dismiss` |
-| `cardClick` | apa jadi bila klik badan kad (`none` atau mana-mana action) |
-| `input.repeatSeconds` / `input.maxRepeats` | selang dan bilangan bunyi ulang |
-| `input.ignoreIdlePrompt` | abaikan peringatan idle 60 saat dari Claude Code |
-| `done.minTaskSeconds` | task lebih pendek dari ni tak keluar popup siap (`0` = semua) |
-| `done.skipWhenClaudeFocused` | tak keluar popup siap kalau tetingkap Claude tengah depan |
-| `autoHideSeconds` | `0` = kekal sampai ditekan |
-| `debug` | tulis langkah popup dalam `notifier.log` |
-| `enabled` | `false` = matikan semua |
+| `language` | `en` or `ms` (text files live in `lang\`) |
+| `theme` | theme file name without `.json` |
+| `volume` | 0.0 to 1.0 |
+| `input.sound` / `done.sound` | `auto` (first file in the folder), a file name, or `none` |
+| `input.buttons` / `done.buttons` | list of `{ "text", "action" }`. `text` is a key in the language file (`view`, `dismiss`); use `"label"` for a fixed label. Actions: `open-session`, `focus-claude`, `open-folder`, `dismiss` |
+| `cardClick` | what clicking the card body does (`none` or any action) |
+| `input.repeatSeconds` / `input.maxRepeats` | interval and count of repeat chimes |
+| `input.ignoreIdlePrompt` | ignore Claude Code's 60-second idle reminder |
+| `done.minTaskSeconds` | tasks shorter than this skip the done popup (`0` = all) |
+| `done.skipWhenClaudeFocused` | skip the done popup while the Claude window is in front |
+| `autoHideSeconds` | `0` = stays until clicked |
+| `debug` | write popup steps to `notifier.log` |
+| `enabled` | `false` turns everything off |
 
-## Kunci tema
+## Theme keys
 
 `position` (`top-center`, `top-right`, `bottom-right`), `slideFrom`, `width`, `cardHeight`, `stackGap`, `cornerRadius`, `background` (`#AARRGGBB`), `borderColor`, `fontFamily`, `titleFontFamily`, `titleColor`, `textColor`, `subtleColor`, `showStrip`, `buttonWidth`, `buttonHeight`, `buttonRadius`, `secondaryButtonBackground`, `secondaryButtonBorder`.
-Kaca: `blurBehind`, `blurTint`, `accentState`. Neon: `borderFromAccent`, `borderAccentAlpha`, `glow`, `glowRadius`.
-Bawah `input` dan `done`: `label`, `accent`, `icon`, `iconBackground`, `iconColor`, `buttonTextColor`, `iconImage` (fail dalam `icons\`).
+Glass: `blurBehind`, `blurTint`, `accentState`. Neon: `borderFromAccent`, `borderAccentAlpha`, `glow`, `glowRadius`.
+Under `input` and `done`: `accent`, `icon`, `iconBackground`, `iconColor`, `buttonTextColor`, `iconImage` (a file in `icons\`).
 
-## Cara View task jumpa sesi yang betul
+## How View task finds the right session
 
-Hook Claude Code bagi id sesi CLI. App desktop Claude simpan padanan id tu dengan id sesi app dalam `%APPDATA%\Claude\claude-code-sessions`. Popup cari padanan tu dan buka `claude://claude.ai/epitaxy/<id>`. Format fail tu bukan API rasmi, jadi boleh berubah bila app dikemas kini. Sesi yang jalan dalam terminal cuma bawa tetingkap Claude ke depan.
+The Claude Code hook passes a CLI session id. The Claude desktop app keeps a mapping between that id and its own session id in `%APPDATA%\Claude\claude-code-sessions`. The popup looks up that mapping and opens `claude://claude.ai/epitaxy/<id>`. That file format is not an official API, so it may change when the app updates. Sessions running in a terminal just bring the Claude window to the front.
 
-## Matikan
+## Turn it off
 
-`"enabled": false` dalam `config.json`, atau buang tiga blok hook dalam `settings.json`.
+Set `"enabled": false` in `config.json`, or remove the three hook blocks from `settings.json`.
 
-## Kredit
+## Credits
 
-Dibina oleh Yui Senpai bersama Claude Code. Bukan projek rasmi Anthropic. Lesen MIT.
-Video promo (`promo/index.html`) dibina dengan skill [Bang Motion](https://github.com/bangtutorial/bang-motion) (MIT). Font brand (Druk Wide, Futura) berlesen dan tak disertakan; letak sendiri dalam `promo/assets/fonts/` untuk render.
+My second fun project, built by Yui Senpai with Claude Code. Not an official Anthropic project. "Claude" and "Claude Code" are Anthropic product names. MIT licence.
+The promo (`promo/index.html`) was built with the [Bang Motion](https://github.com/bangtutorial/bang-motion) skill (MIT), voiceover by ElevenLabs. The brand fonts it uses (Druk Wide, Futura) are licensed and not included; put your own in `promo/assets/fonts/` to render it.

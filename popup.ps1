@@ -1,4 +1,4 @@
-﻿# Claude Notifier - the popup window (WPF). Launched detached by notify.ps1.
+# Claude Notifier - the popup window (WPF). Launched detached by notify.ps1.
 # Phone-style card that slides in at the screen corner, plays a sound,
 # stacks with other popups, and focuses the Claude window when clicked.
 param([Parameter(Mandatory = $true)][string]$Payload)
@@ -10,7 +10,9 @@ trap {
 }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
 
-$cfg = Get-Content (Join-Path $root 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+. (Join-Path $root 'common.ps1')
+$cfg = Get-NotifierConfig $root
+$txt = Get-NotifierText $root $cfg
 $p = Get-Content $Payload -Raw -Encoding UTF8 | ConvertFrom-Json
 Remove-Item $Payload -Force -ErrorAction SilentlyContinue
 $type = [string]$p.type
@@ -73,7 +75,7 @@ for ($i = 0; $i -lt 8; $i++) {
           <TextBlock x:Name="Body" FontSize="12.5" TextWrapping="Wrap" MaxHeight="54" TextTrimming="CharacterEllipsis"/>
           <UniformGrid x:Name="Actions" Rows="1" HorizontalAlignment="Left" Margin="0,12,0,0"/>
         </StackPanel>
-        <Grid x:Name="CloseBtn" Grid.Column="3" Width="26" Height="26" Margin="0,12,12,0" VerticalAlignment="Top" Cursor="Hand" Background="#01000000" ToolTip="Tutup">
+        <Grid x:Name="CloseBtn" Grid.Column="3" Width="26" Height="26" Margin="0,12,12,0" VerticalAlignment="Top" Cursor="Hand" Background="#01000000" ToolTip="Close">
           <Path x:Name="CloseIcon" Data="M0,0 L9,9 M9,0 L0,9" StrokeThickness="1.4" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
         </Grid>
         <Border x:Name="BarTrack" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Height="3" Margin="14,0,14,10" CornerRadius="1.5">
@@ -177,7 +179,8 @@ function Set-GlassRegion {
     $round = 2; [void][CN.Glass]::DwmSetWindowAttribute($hwnd, 33, [ref]$round, 4)   # Windows 11: round corners
 }
 
-$labelText = [string](Get-Opt $tt 'label' $type.ToUpper())
+$labelText = if ($p.label) { [string]$p.label } else { [string](Get-Opt $tt 'label' $type.ToUpper()) }
+if ($txt.close) { $n.CloseBtn.ToolTip = [string]$txt.close }
 $n.Label.Text = ("{0}   {1}   {2}" -f $labelText, [char]0x00B7, $p.project)
 $n.Time.Text = [string]$p.time
 $n.Title.Text = [string]$p.title
@@ -384,7 +387,7 @@ foreach ($btn in $btnList) {
     $b.Cursor = [System.Windows.Input.Cursors]::Hand
     $b.BorderThickness = New-Object System.Windows.Thickness(1)
     $tb = New-Object System.Windows.Controls.TextBlock
-    $tb.Text = [string]$btn.label; $tb.FontSize = 12; $tb.FontWeight = 'SemiBold'; $tb.FontFamily = $ff
+    $tb.Text = if ($btn.text -and $txt.buttons.($btn.text)) { [string]$txt.buttons.($btn.text) } else { [string]$btn.label }; $tb.FontSize = 12; $tb.FontWeight = 'SemiBold'; $tb.FontFamily = $ff
     $tb.HorizontalAlignment = 'Center'; $tb.VerticalAlignment = 'Center'
     if ($primary) {
         $b.Background = New-Brush $accent

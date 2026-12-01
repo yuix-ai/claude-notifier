@@ -1,0 +1,2 @@
+Put square icon images (png/jpg) here, for example your logo.
+Then set "iconImage": "yourfile.png" under input or done in a theme file.

@@ -1,0 +1,3 @@
+Put ONE sound file here (wav / mp3 / m4a) for the "needs input" popup.
+If there is more than one, the first in alphabetical order is used (or set input.sound in config.json).
+Empty folder = Windows sound.

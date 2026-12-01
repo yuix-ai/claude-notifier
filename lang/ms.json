@@ -1,0 +1,17 @@
+{
+  "input": {
+    "label": "PERLU INPUT",
+    "title": "Claude perlukan input kau",
+    "defaultBody": "Ada benda yang kena kau jawab atau approve."
+  },
+  "done": {
+    "label": "SIAP",
+    "title": "Task dah siap",
+    "defaultBody": "Claude dah habis buat kerja."
+  },
+  "buttons": {
+    "view": "View task",
+    "dismiss": "Done"
+  },
+  "close": "Tutup"
+}

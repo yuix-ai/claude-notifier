@@ -1,5 +1,5 @@
 {
-  "name": "Yui Gold (brand kit: hitam + #FFD700)",
+  "name": "Yui Gold (brand kit: black + #FFD700)",
   "position": "bottom-right",
   "width": 380,
   "slotHeight": 168,
@@ -22,6 +22,6 @@
   "textColor": "#D6D6D6",
   "subtleColor": "#8C8C8C",
   "barTrackColor": "#22FFFFFF",
-  "input": { "label": "PERLU INPUT", "accent": "#FFD700", "icon": "!", "iconBackground": "#FFD700", "iconColor": "#111111", "iconImage": "" },
-  "done":  { "label": "SIAP", "accent": "#FFFFFF", "icon": "✓", "iconBackground": "#FFFFFF", "iconColor": "#111111", "iconImage": "" }
+  "input": { "accent": "#FFD700", "icon": "!", "iconBackground": "#FFD700", "iconColor": "#111111", "iconImage": "" },
+  "done":  { "accent": "#FFFFFF", "icon": "✓", "iconBackground": "#FFFFFF", "iconColor": "#111111", "iconImage": "" }
 }

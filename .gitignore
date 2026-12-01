@@ -11,10 +11,11 @@ sounds/**/*.ogg
 sounds/**/*.flac
 sounds/**/*.zip
 icons/*
-!icons/LETAK-IKON-SINI.txt
+!icons/PUT-YOUR-ICON-HERE.txt
 
 # local test captures
 preview-*.png
 
 # licensed brand fonts used by the promo source
 promo/assets/fonts/
+config.local.json

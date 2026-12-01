@@ -1,3 +1,0 @@
-Letak SATU fail sound di sini (wav / mp3 / m4a) untuk popup "perlu input".
-Kalau ada lebih dari satu, yang pertama ikut abjad dipakai (atau tulis nama fail dalam config.json -> input.sound).
-Kosong = guna sound Windows.

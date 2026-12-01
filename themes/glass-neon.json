@@ -1,5 +1,5 @@
 {
-  "name": "Glass Neon (kaca blur + warna midnight-neon)",
+  "name": "Glass Neon (blurred glass + midnight-neon colours)",
   "position": "top-center",
   "width": 380,
   "slotHeight": 166,
@@ -29,6 +29,6 @@
   "textColor": "#D0DAF0",
   "subtleColor": "#8FA0C0",
   "barTrackColor": "#2200E5FF",
-  "input": { "label": "NEEDS YOU", "accent": "#FF3D7F", "icon": "?", "iconBackground": "#FF3D7F", "iconColor": "#FFFFFF", "iconImage": "" },
-  "done":  { "label": "DONE", "accent": "#00E5FF", "icon": "✓", "iconBackground": "#00E5FF", "iconColor": "#0B0F1A", "iconImage": "" }
+  "input": { "accent": "#FF3D7F", "icon": "?", "iconBackground": "#FF3D7F", "iconColor": "#FFFFFF", "iconImage": "" },
+  "done":  { "accent": "#00E5FF", "icon": "✓", "iconBackground": "#00E5FF", "iconColor": "#0B0F1A", "iconImage": "" }
 }

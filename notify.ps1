@@ -24,7 +24,9 @@ function Write-NotifierLog([string]$line) {
     } catch {}
 }
 
-$cfg = Get-Content (Join-Path $root 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+. (Join-Path $root 'common.ps1')
+$cfg = Get-NotifierConfig $root
+$txt = Get-NotifierText $root $cfg
 if (-not $cfg.enabled) { exit 0 }
 $tcfg = $cfg.$Type
 if ($tcfg -and $tcfg.enabled -eq $false) { exit 0 }
@@ -57,7 +59,7 @@ if ($data) {
         }
         'PreToolUse' {
             try { $body = [string]$data.tool_input.questions[0].question } catch {}
-            if (-not $body) { $body = [string]$cfg.input.defaultBody }
+            if (-not $body) { $body = [string]$txt.input.defaultBody }
         }
         'Stop' {
             if ($data.stop_hook_active) { exit 0 }
@@ -111,7 +113,7 @@ if ($dedupe -gt 0 -and (Test-Path $stamp)) {
 Set-Content -Path $stamp -Value (Get-Date).Ticks
 
 # ---- clean body text ----
-if (-not $body) { $body = [string]$cfg.$kind.defaultBody }
+if (-not $body) { $body = [string]$txt.$kind.defaultBody }
 $body = ($body -replace '[`*#>_]', '' -replace '\s+', ' ').Trim()
 $maxLen = 160
 if ($body.Length -gt $maxLen) { $body = $body.Substring(0, $maxLen).TrimEnd() + '...' }
@@ -119,7 +121,8 @@ if (-not $Project) { $Project = 'Claude Code' }
 
 $payload = [ordered]@{
     type    = $kind
-    title   = [string]$cfg.$kind.title
+    title   = [string]$txt.$kind.title
+    label   = [string]$txt.$kind.label
     project = $Project
     body    = $body
     event   = $hookEvent

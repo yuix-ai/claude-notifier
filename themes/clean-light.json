@@ -1,5 +1,5 @@
 {
-  "name": "Clean Light (gaya iPhone)",
+  "name": "Clean Light (iPhone style)",
   "position": "top-right",
   "width": 370,
   "slotHeight": 164,
@@ -22,6 +22,6 @@
   "textColor": "#444444",
   "subtleColor": "#8E8E93",
   "barTrackColor": "#14000000",
-  "input": { "label": "CLAUDE", "accent": "#FF9500", "icon": "!", "iconBackground": "#FF9500", "iconColor": "#FFFFFF", "iconImage": "" },
-  "done":  { "label": "CLAUDE", "accent": "#34C759", "icon": "✓", "iconBackground": "#34C759", "iconColor": "#FFFFFF", "iconImage": "" }
+  "input": { "accent": "#FF9500", "icon": "!", "iconBackground": "#FF9500", "iconColor": "#FFFFFF", "iconImage": "" },
+  "done":  { "accent": "#34C759", "icon": "✓", "iconBackground": "#34C759", "iconColor": "#FFFFFF", "iconImage": "" }
 }
