@@ -130,6 +130,36 @@ $payload = [ordered]@{
     session = $sid
     cwd     = $(if ($data -and $data.cwd) { [string]$data.cwd } else { '' })
 }
+# ---- Claude Island: kalau tengah jalan, notification keluar dalam Island, bukan popup berasingan ----
+if ($cfg.islandInbox -and (Get-Process -Name ClaudeIsland -ErrorAction SilentlyContinue)) {
+    try {
+        $sdir = Join-Path $root "sounds\$kind"
+        $snd = [string]$tcfg.sound
+        $file = ''
+        if ($snd -ne 'none') {
+            if ($snd -and $snd -ne 'auto') {
+                $c = if ([IO.Path]::IsPathRooted($snd)) { $snd } else { Join-Path $sdir $snd }
+                if (Test-Path $c) { $file = $c }
+            }
+            if (-not $file) { $file = [string](Get-ChildItem $sdir -File | Where-Object { $_.Extension -match '^\.(wav|mp3|m4a|wma|aac)$' } | Sort-Object Name | Select-Object -First 1).FullName }
+            if (-not $file) { $file = [string]$tcfg.fallbackSound }
+        }
+        $payload.sound = $file
+        $payload.volume = $cfg.volume
+        $payload.repeatSeconds = $tcfg.repeatSeconds
+        $payload.maxRepeats = $tcfg.maxRepeats
+        $payload.viewText = [string]$txt.buttons.view
+        $payload.dismissText = [string]$txt.buttons.dismiss
+        New-Item -ItemType Directory -Force -Path $cfg.islandInbox -ErrorAction Stop | Out-Null
+        $name = '{0:yyyyMMddHHmmssfff}-{1}' -f (Get-Date), [guid]::NewGuid().ToString('N')
+        $part = Join-Path $cfg.islandInbox "$name.part"
+        [IO.File]::WriteAllText($part, ($payload | ConvertTo-Json -Compress), [Text.Encoding]::UTF8)
+        Rename-Item -LiteralPath $part -NewName "$name.json" -ErrorAction Stop
+        Write-NotifierLog "$kind via $hookEvent : $Project (island)"
+        exit 0
+    } catch { Write-NotifierLog "island failed, guna popup: $($_.Exception.Message)" }
+}
+
 $pfile = Join-Path $tmp ("payload-{0}.json" -f [guid]::NewGuid().ToString('N'))
 [IO.File]::WriteAllText($pfile, ($payload | ConvertTo-Json -Compress), [Text.Encoding]::UTF8)
 
